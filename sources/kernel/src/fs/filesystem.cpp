@@ -234,7 +234,7 @@ uint32_t IFile::Notify(uint32_t count) {
 
     uint32_t notified_count = 0;
     while (itr && notified_count < count) { //dokud nenotifikuju count vlaken
-        sThread_Manager.Notify_Thread(itr->pidtid, this); //notifikuju v procesu vsechna vlakna ktera nad timto souborem cekaji
+        sThread_Manager.Notify_Thread(itr->pidtid, this); //notifikuju dane vlakno (ktere jsem ted vybral)
 
         tmp = itr; 
 
@@ -245,7 +245,7 @@ uint32_t IFile::Notify(uint32_t count) {
         if (itr) {
             itr->next = nullptr;
         } else {
-            mWaiting_Tasks = nullptr;
+            mWaiting_Tasks = nullptr; // kdyz dojdou vlakna tak halt jsme notifikovali mene nez kolik jsme meli, tak to vratime v navratove hodnote
             break;
         }
     }
