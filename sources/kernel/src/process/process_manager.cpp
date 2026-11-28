@@ -147,12 +147,15 @@ uint32_t CProcess_Manager::Create_Process(unsigned char* elf_file_data, unsigned
 
 
 void CProcess_Manager::Terminate_Process(TProcess_Struct* proc, uint32_t exit_code) {
+    if (!proc) return;
+    
     // zavreme vsechny soubory procesu - to muzeme
     Close_All_Files(proc);
    
     // zabranime v behu vsech vlaken tohoto procesu
     for (TThread_Struct* thread : proc->threads) {
-        thread->state = NThread_State::Zombie;
+        if (thread)
+            thread->state = NThread_State::Zombie;
     }
     proc->exit_code = exit_code;
     // uklid a vyber navratove hodnoty je zalezitost toho, kdo proces bude sklizet.
