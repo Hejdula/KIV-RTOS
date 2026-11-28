@@ -339,6 +339,10 @@ void CThread_Manager::Handle_Thread_SWI(NSWI_Thread_Service svc_idx, uint32_t r0
 
         case NSWI_Thread_Service::Join: {
             auto* target_thread = cur_thread->process->threads[r0]; // vyzvedneme si ukazat;el na vlakno, ktere joinujeme
+            if (!target_thread) { // pokud neexistuje tak vratime chybovou hodnotu
+                target.r0 = Invalid_TID;
+                break;
+            }
 
             if (target_thread->state != NThread_State::Zombie) {    // pokud dane vlakno jeste nedobehlo
                 cur_thread->state = NThread_State::Blocked_on_Join; // tak se zablokujeme
